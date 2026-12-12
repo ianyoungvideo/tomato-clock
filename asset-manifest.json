@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/tomato-clock/static/css/main.07c18861.css",
+    "main.js": "/tomato-clock/static/js/main.2781e9ca.js",
+    "static/js/453.100f39c0.chunk.js": "/tomato-clock/static/js/453.100f39c0.chunk.js",
+    "index.html": "/tomato-clock/index.html",
+    "main.07c18861.css.map": "/tomato-clock/static/css/main.07c18861.css.map",
+    "main.2781e9ca.js.map": "/tomato-clock/static/js/main.2781e9ca.js.map",
+    "453.100f39c0.chunk.js.map": "/tomato-clock/static/js/453.100f39c0.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.07c18861.css",
+    "static/js/main.2781e9ca.js"
+  ]
+}
