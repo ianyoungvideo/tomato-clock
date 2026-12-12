@@ -1,0 +1,29 @@
+/* src/components/SettingRow.css */
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+}
+
+.setting-row:not(:last-child) {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.setting-row-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.setting-row-label {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-primary, #2c2c2c);
+}
+
+.setting-row-hint {
+  font-size: 0.78rem;
+  color: var(--text-secondary, #777777);
+  margin-top: 2px;
+}

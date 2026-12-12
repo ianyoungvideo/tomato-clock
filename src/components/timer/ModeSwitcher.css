@@ -1,0 +1,49 @@
+/* src/components/timer/ModeSwitcher.css */
+.mode-switcher {
+  display: flex;
+  align-items: center;
+  /* 🌟 高級毛玻璃質感 (Glassmorphism) */
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04), inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  padding: 5px;
+  gap: 4px;
+  height: 48px;
+  box-sizing: border-box;
+  
+  /* 🌟 撐滿 Grid 分配的 50% 寬度 */
+  width: 100%; 
+}
+
+.mode-button {
+  flex: 1; /* 🌟 三個按鈕完美均分寬度 */
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  color: var(--text-secondary, #8c8985);
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  padding: 0;
+}
+
+.mode-button:hover {
+  color: var(--text-primary, #2c2c2c);
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.mode-button.active {
+  background: #ffffff;
+  color: var(--accent-color, #b86b65);
+  box-shadow: 0 2px 10px rgba(184, 107, 101, 0.12);
+  font-weight: 600;
+}

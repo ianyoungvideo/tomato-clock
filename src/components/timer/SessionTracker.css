@@ -1,0 +1,65 @@
+/* src/components/timer/SessionTracker.css */
+.session-tracker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  height: 48px; /* 與 ModeSwitcher 絕對等高 */
+  padding: 0 24px;
+  border-radius: 999px;
+  
+  /* 🌟 高級毛玻璃質感同步 */
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04), inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+  
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.cycle-progress,
+.today-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tracker-label {
+  font-size: 0.82rem;
+  color: var(--text-secondary, #8c8985);
+  letter-spacing: 0.02em;
+}
+
+.cycle-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cycle-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cycle-dot.filled {
+  background: var(--accent-color, #b86b65);
+  box-shadow: 0 0 8px rgba(184, 107, 101, 0.3); /* 完成點點加入微光暈 */
+  transform: scale(1.15);
+}
+
+.tracker-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.today-count {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary, #2c2c2c);
+}

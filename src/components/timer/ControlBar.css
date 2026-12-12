@@ -1,0 +1,53 @@
+/* src/components/ControlBar.css */
+.control-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.control-btn {
+  border: none;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.control-btn.primary {
+  min-width: 164px;
+  height: 50px;
+  padding: 0 28px;
+  border-radius: 14px;
+  background-color: var(--accent-color, #b86b65);
+  color: #ffffff;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.control-btn.primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.control-btn.primary.running {
+  background-color: var(--text-primary, #333333);
+}
+
+.control-btn.secondary {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.75));
+  color: var(--text-secondary, #555555);
+}
+
+.control-btn.secondary:hover {
+  background: var(--card-solid, #ffffff);
+  color: var(--text-primary, #222222);
+}

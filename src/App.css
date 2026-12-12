@@ -1,0 +1,149 @@
+/* src/App.css */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   1. Mobile-First 基礎：手機直式 (< 640px)
+   ========================================= */
+.app-shell {
+  width: 100%;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 12px 16px max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* 導覽列：手機端降低模糊半徑以維持捲動與倒數流暢度 */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+  background: rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2c2c2c;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+/* 齒輪與叉叉共用：對齊、44x44px 觸控熱區與平滑變色 */
+.nav-icon-btn {
+  color: #555555;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  transition: color 0.2s ease;
+}
+
+.nav-icon-btn:focus-visible {
+  outline: 2px solid #555555;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-icon-btn:hover {
+    color: #2c2c2c; 
+  }
+}
+/* =========================================
+   2. 平板 / 小筆電 (640px – 1023px)
+   ========================================= */
+@media (min-width: 640px) {
+  .app-shell {
+    max-width: 100%;
+    padding: 20px 24px 36px;
+  }
+
+  .app-main {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .app-header {
+    padding: 14px 20px;
+    margin-bottom: 24px;
+    border-radius: 16px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .brand-title {
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+  }
+}
+
+/* =========================================
+   3. 桌機標準 (≥ 1024px)
+   解除外框寬度與雙重內距，讓導覽列像參考圖一樣貼齊視窗兩側
+   ========================================= */
+@media (min-width: 1024px) {
+  .app-shell {
+    max-width: 100%;
+    padding: 0 0 48px;
+  }
+
+  .app-main {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .app-header {
+    padding: 16px 24px;
+    margin-bottom: 28px;
+    border-radius: 0;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .brand-title {
+    font-size: 1rem;
+  }
+}
+
+/* =========================================
+   4. 矮螢幕 / 手機橫式
+   門檻降至 540px，避免一般筆電視窗高度誤觸壓縮
+   ========================================= */
+@media (max-height: 540px) {
+  .app-shell {
+    padding-top: 8px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .app-header {
+    padding: 8px 16px;
+    margin-bottom: 12px;
+  }
+
+  .nav-icon-btn {
+    width: 38px;
+    height: 38px;
+    margin-right: -6px;
+  }
+}

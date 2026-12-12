@@ -1,0 +1,66 @@
+/* src/pages/Setting.css */
+
+/* =========================================
+   1. Mobile-First 基礎：手機直式 (< 640px)
+   ========================================= */
+.setting-page-container {
+  width: 100%;
+  margin: 0 auto;
+  padding-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.input-with-unit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.input-with-unit span {
+  font-size: 0.9rem;
+  color: #888;
+  white-space: nowrap;
+}
+
+/* 防止 iOS Safari 聚焦表單欄位時自動放大畫面 */
+.setting-page-container input,
+.setting-page-container select,
+.setting-page-container button {
+  font-size: 16px;
+}
+
+/* =========================================
+   2. 平板 / 小筆電 (640px – 1023px)
+   ========================================= */
+@media (min-width: 640px) {
+  .setting-page-container {
+    max-width: 600px;
+    gap: 20px;
+    padding-bottom: 32px;
+  }
+}
+
+/* =========================================
+   3. 桌機標準 (≥ 1024px)
+   表單區維持 640px 最佳閱讀視線寬度
+   ========================================= */
+@media (min-width: 1024px) {
+  .setting-page-container {
+    max-width: 640px;
+    gap: 24px;
+    padding-bottom: 40px;
+  }
+}
+
+/* =========================================
+   4. 矮螢幕 / 手機橫式 (max-height: 680px)
+   ========================================= */
+@media (max-height: 680px) {
+  .setting-page-container {
+    gap: 14px;
+    padding-bottom: 16px;
+  }
+}

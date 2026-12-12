@@ -1,0 +1,54 @@
+/* src/components/TimerDisplay.css */
+.timer-display-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 26px;
+}
+
+.timer-ring-container {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timer-svg {
+  transform: rotate(-90deg);
+}
+
+.timer-ring-track {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.07);
+}
+
+.timer-ring-progress {
+  fill: none;
+  stroke: var(--accent-color, #b86b65);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s linear, stroke 0.4s ease;
+}
+
+.timer-center-content {
+  position: absolute;
+  text-align: center;
+}
+
+.timer-digits {
+  font-size: 3.6rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  color: var(--text-primary, #242424);
+  line-height: 1.1;
+}
+
+.timer-subtitle {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: var(--text-secondary, #6e6e6e);
+  letter-spacing: 0.04em;
+}

@@ -1,0 +1,123 @@
+/* src/components/SelectInput.css */
+.select-container {
+  position : relative;
+}
+
+.setting-row {
+  position: relative;
+  z-index: 1; 
+}
+
+.setting-row:focus-within,
+.setting-row:hover {
+  z-index: 99999;
+}
+
+.custom-select-container {
+  position: relative;
+  width: 110px; 
+  margin-left : auto;
+  user-select: none;
+  z-index: 100; /* 確保下拉選單圖層在最上層，不會被下方開關吃掉點擊 */
+}
+
+.custom-select-container:focus-within {
+  z-index : 99999;
+}
+
+/* --- 展開的下拉菜單 (高遮蓋力的白霧面) --- */
+.custom-select-menu {
+  position: absolute;
+  top: calc(100% + 8px); 
+  left: 0;
+  width: 100%;
+  
+  /* 1. 提高遮蓋力：將原本的 0.65 改為 0.95 (95% 實心白)，阻擋下方元件透上來 */
+  background: rgba(255, 255, 255, 0.95); 
+  backdrop-filter: blur(20px); /* 加大模糊半徑，徹底糊化底下的殘影 */
+  -webkit-backdrop-filter: blur(20px);
+  
+  /* 邊框改為淡灰，與你上方按鈕的框相呼應 */
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  
+  border-radius: 8px;
+  padding: 6px;
+  
+  /* 2. 加強陰影：給予更明顯的立體懸浮感 */
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15); 
+  
+  /* 3. 強制最上層：避免被其他元件的圖層吃掉 */
+  z-index: 9999; 
+  
+  animation: fadeInDown 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* --- 單一選項 --- */
+.custom-select-option {
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text-primary, #66635e);
+  /* 稍微放慢動畫時間，讓毛玻璃浮現的感覺更滑順柔和 */
+  transition: all 0.3s ease; 
+  font-size: 0.95rem;
+  background: rgba(255, 255, 255, 0); 
+}
+
+/* 懸停時：半透明毛玻璃質感 */
+.custom-select-option:hover {
+  /* 極度輕透的半透明底色，在白底板上產生玻璃般的厚度對比 */
+  background: rgba(0, 0, 0, 0.05); 
+  /* 獨立加上毛玻璃模糊層 */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  /* 文字微微亮起你的莫蘭迪主題色 */
+}
+
+/* 標記目前已選擇的項目 */
+.custom-select-option.selected {
+  /* 已選項目給予更淡的半透明壓嵌感 */
+  background: rgba(0, 0, 0, 0.02);
+  color: var(--text-primary, #2c2c2c);
+  font-weight: 600;
+}
+
+/* --- 觸發按鈕 (與上方的 NumberInput 外框完全一致) --- */
+.custom-select-trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  /* 👇 套用與上方輸入框相同的邊框、圓角與底色 */
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: var(--card-solid, #ffffff);
+  color: var(--text-primary, #2c2c2c);
+  font-size: 0.88rem;
+  
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* 懸停或展開時的邊框變色（同步為你的主題色） */
+.custom-select-trigger:hover, 
+.custom-select-trigger.open {
+  border-color: var(--accent-color, #b86b65);
+}
+
+/* 箭頭顏色微調，配合較深的文字顏色 */
+.custom-select-arrow {
+  transition: transform 0.3s ease;
+  opacity: 0.5;
+  stroke: var(--text-primary, #2c2c2c); 
+}
+
+.custom-select-trigger.open .custom-select-arrow {
+  transform: rotate(180deg);
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}

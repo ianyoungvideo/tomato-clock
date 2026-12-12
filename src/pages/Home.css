@@ -1,0 +1,140 @@
+/* src/pages/Home.css */
+
+/* =========================================
+   1. Mobile-First 基礎：手機直式 (< 640px)
+   視覺順序：模式切換 -> 計時器 -> 循環進度 -> 控制列(拇指區)
+   ========================================= */
+.home-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  margin: auto 0; /* 空間足夠時自動垂直置中，不足時從頂部開始捲動不裁切 */
+  padding: 4px 0 12px;
+  box-sizing: border-box;
+}
+
+/* 手機直式展開容器，讓內部兩個元件可獨立參與 order 排序 */
+.dashboard-row {
+  display: contents;
+}
+
+.mode-stage,
+.tracker-stage,
+.timer-stage,
+.control-stage {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.mode-stage > *,
+.tracker-stage > * {
+  margin: 0 !important;
+  width: 100%;
+}
+
+/* 手機單手操作排序 */
+.mode-stage    { order: 1; }
+.timer-stage   { order: 2; }
+.tracker-stage { order: 3; }
+.control-stage { order: 4; margin-top: 4px; }
+
+/* =========================================
+   2. 平板 / 小筆電 (640px – 1023px)
+   單欄寬裕排布，避免長英文斷行擠壓，放大計時器視覺重心
+   ========================================= */
+@media (min-width: 640px) {
+  .home-container {
+    gap: 28px;
+    padding: 8px 0 24px;
+  }
+
+  .dashboard-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    width: 100%;
+    align-items: center;
+    order: 1;
+  }
+
+  .mode-stage,
+  .tracker-stage {
+    order: initial;
+  }
+
+  .timer-stage   { order: 2; }
+  .control-stage { order: 3; margin-top: 0; }
+}
+
+/* =========================================
+   3. 桌機標準 (≥ 1024px)
+   恢復原本 36px 疏朗間距與由上往下自然排版
+   ========================================= */
+@media (min-width: 1024px) {
+  .home-container {
+    gap: 36px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+
+  .control-stage { order: 1; }
+
+  .dashboard-row {
+    order: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .timer-stage { order: 3; }
+}
+
+/* =========================================
+   4. 矮螢幕 / 手機橫式 (門檻同步降至 540px)
+   ========================================= */
+@media (max-height: 540px) {
+  .home-container {
+    gap: 16px;
+    padding: 0 0 12px;
+  }
+
+  .timer-stage .timer-message,
+  .timer-stage [data-hide-on-short="true"] {
+    display: none;
+  }
+}
+
+/* 手機橫式（極矮且非桌機寬度）維持左右雙欄 */
+@media (max-height: 500px) and (min-width: 568px) and (max-width: 1023px) {
+  .home-container {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(240px, 1.1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "timer dashboard"
+      "timer control";
+    gap: 12px 24px;
+    align-items: center;
+  }
+
+  .timer-stage {
+    grid-area: timer;
+    order: initial;
+  }
+
+  .dashboard-row {
+    grid-area: dashboard;
+    order: initial;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .control-stage {
+    grid-area: control;
+    order: initial;
+  }
+}
